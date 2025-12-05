@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katherine's AI Workshop | Home</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font import for Inter - set as default body font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fb;
+        }
+        /* Custom gradient for a modern AI feel */
+        .ai-gradient {
+            background: linear-gradient(135deg, #1d4ed8 0%, #06b6d4 100%);
+        }
+        /* Style for the simulated form submission message */
+        .hidden-message {
+            transition: opacity 0.3s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .visible-message {
+            opacity: 1;
+        }
+        .card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navigation Bar -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-700">Katherine's AI</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-600 hover:text-blue-600 transition duration-150">About</a>
+                <a href="#modules" class="text-gray-600 hover:text-blue-600 transition duration-150">Modules</a>
+                <a href="#testimonials" class="text-gray-600 hover:text-blue-600 transition duration-150">Testimonials</a>
+                <a href="#register" class="text-blue-600 font-medium hover:text-blue-800 transition duration-150">Register</a>
+            </nav>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-2 bg-white border-t">
+            <a href="#about" class="block text-gray-600 hover:text-blue-600 transition duration-150">About</a>
+            <a href="#modules" class="block text-gray-600 hover:text-blue-600 transition duration-150">Modules</a>
+            <a href="#testimonials" class="block text-gray-600 hover:text-blue-600 transition duration-150">Testimonials</a>
+            <a href="#register" class="block text-blue-600 font-medium hover:text-blue-800 transition duration-150">Register</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="ai-gradient text-white py-16 sm:py-24 lg:py-32">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <p class="text-sm uppercase tracking-widest mb-3 font-semibold text-blue-200">Future-Proof Your Skills</p>
+                <h2 class="text-4xl sm:text-6xl font-extrabold leading-tight mb-6">
+                    Katherine's AI Workshop: <br class="sm:hidden">
+                    <span class="text-yellow-300">Mastering Prompt Engineering</span>
+                </h2>
+                <p class="text-xl sm:text-2xl mb-10 max-w-3xl mx-auto font-light">
+                    Learn to communicate effectively with Large Language Models (LLMs) to unlock groundbreaking productivity and creativity.
+                </p>
+                <a href="#register" class="inline-block bg-white text-blue-700 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transition duration-300 text-lg transform hover:scale-105">
+                    Enroll Today &rarr;
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                    <div class="mb-10 lg:mb-0">
+                        <img src="https://placehold.co/800x600/1d4ed8/ffffff?text=AI+Learning" alt="AI illustration" class="rounded-2xl shadow-xl w-full">
+                    </div>
+                    <div>
+                        <h3 class="text-base uppercase tracking-wider text-blue-600 font-semibold mb-3">What You'll Gain</h3>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">From Novice to AI Power User in 3 Hours</h2>
+                        <p class="text-lg text-gray-600 mb-6">
+                            This intensive workshop is designed for professionals, students, and anyone curious about the practical application of generative AI. Katherine distills years of experience into actionable, easy-to-digest techniques.
+                        </p>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Learn the underlying mechanisms of modern LLMs.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Develop advanced prompting frameworks (e.g., Chain-of-Thought).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-green-500 mr-3 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <span>Boost code generation, content creation, and data analysis.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modules Section -->
+        <section id="modules" class="py-16 sm:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Core Workshop Modules</h2>
+                    <p class="text-xl text-gray-600">A structured path to AI proficiency.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Module 1 -->
+                    <div class="card bg-white p-6 rounded-xl border border-gray-200">
+                        <div class="text-blue-600 mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">1. Foundational Concepts</h3>
+                        <p class="text-gray-600">The LLM landscape, model limitations, and ethical guidelines. Understanding tokens and context windows.</p>
+                    </div>
+
+                    <!-- Module 2 -->
+                    <div class="card bg-white p-6 rounded-xl border border-gray-200">
+                        <div class="text-blue-600 mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">2. Structured Prompting</h3>
+                        <p class="text-gray-600">Techniques like Role-Play, Context Setting, and Output Formatting. Generating reliable, predictable results.</p>
+                    </div>
+
+                    <!-- Module 3 -->
+                    <div class="card bg-white p-6 rounded-xl border border-gray-200">
+                        <div class="text-blue-600 mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">3. Advanced Strategies</h3>
+                        <p class="text-gray-600">In-depth exploration of Chain-of-Thought (CoT), Few-Shot Learning, and iteration methods for debugging prompts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">What Our Attendees Say</h2>
+                    <p class="text-xl text-gray-600">Real feedback from recent workshop participants.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="card bg-gray-50 p-8 rounded-xl border border-gray-200">
+                        <p class="text-xl font-serif italic text-gray-700 mb-4">
+                            "Katherine's structured approach to prompting was a game-changer. I immediately saw a 50% improvement in the quality of my code suggestions from GPT-4. Highly recommend!"
+                        </p>
+                        <p class="font-semibold text-gray-900">- Alex R., Software Engineer</p>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="card bg-gray-50 p-8 rounded-xl border border-gray-200">
+                        <p class="text-xl font-serif italic text-gray-700 mb-4">
+                            "The section on Chain-of-Thought was worth the price of admission alone. It transformed how I use AI for complex market analysis. Clear, concise, and incredibly practical."
+                        </p>
+                        <p class="font-semibold text-gray-900">- Sarah L., Marketing Strategist</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration/CTA Section -->
+        <section id="register" class="py-16 sm:py-24 ai-gradient text-white">
+            <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Ready to Master AI?</h2>
+                <p class="text-lg mb-8 text-blue-100">Limited spots available for the next live online session. Secure your place now!</p>
+                
+                <form id="registration-form" class="space-y-4 max-w-sm mx-auto">
+                    <input type="text" id="name" placeholder="Your Full Name" required class="w-full px-5 py-3 rounded-lg text-gray-900 border-none focus:ring-2 focus:ring-yellow-400" aria-label="Full Name">
+                    <input type="email" id="email" placeholder="Your Professional Email" required class="w-full px-5 py-3 rounded-lg text-gray-900 border-none focus:ring-2 focus:ring-yellow-400" aria-label="Email Address">
+                    <button type="submit" class="w-full bg-yellow-400 text-blue-900 font-bold py-3 px-6 rounded-lg shadow-xl hover:bg-yellow-300 transition duration-300 transform hover:scale-[1.02]">
+                        Complete Registration
+                    </button>
+                </form>
+
+                <!-- Success Message Box -->
+                <div id="success-message" class="hidden-message mt-6 p-4 bg-green-500 rounded-lg text-white font-semibold">
+                    🎉 Registration successful! Check your email for confirmation and preparation materials.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Branding -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-blue-400">Katherine's AI</h4>
+                    <p class="text-gray-400 text-sm">Empowering the next generation of AI literacy.</p>
+                </div>
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-gray-300">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition duration-150">About</a></li>
+                        <li><a href="#modules" class="text-gray-400 hover:text-white transition duration-150">Modules</a></li>
+                        <li><a href="#register" class="text-gray-400 hover:text-white transition duration-150">Enroll</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-gray-300">Contact</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="text-gray-400">Email: info@katherinesai.com</li>
+                        <li class="text-gray-400">Phone: (555) 123-4567</li>
+                    </ul>
+                </div>
+                 <!-- Legal -->
+                <div>
+                    <h4 class="font-semibold mb-4 text-gray-300">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-150">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-150">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center">
+                <p class="text-gray-500 text-sm">&copy; <span id="current-year"></span> Katherine's AI Workshop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Embedded JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile Menu Toggle Logic
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                // Optional: Change icon to 'X' when open
+                // For simplicity, we stick to the hamburger icon here.
+            });
+
+            // Form Submission Handler (Simulated)
+            const form = document.getElementById('registration-form');
+            const successMessage = document.getElementById('success-message');
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Prevent actual form submission
+
+                // 1. Simulate data processing (e.g., sending to a server)
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+
+                console.log(`Simulated Registration Data: Name=${name}, Email=${email}`);
+
+                // 2. Show the success message
+                successMessage.classList.remove('hidden-message');
+                successMessage.classList.add('visible-message');
+                
+                // 3. Clear the form fields
+                form.reset();
+
+                // 4. Hide the message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('visible-message');
+                    successMessage.classList.add('hidden-message');
+                }, 5000);
+            });
+            
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
